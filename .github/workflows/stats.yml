@@ -1,12 +1,10 @@
 name: stats
 on:
+  schedule:
+    - cron: "*/5 * * * *"
   push:
     branches: [main]
     paths-ignore: ["assets/stats.svg"]
-  repository_dispatch:
-    types: [stats]
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sleep 20
       - run: python .github/scripts/make_stats.py
         env:
           STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
